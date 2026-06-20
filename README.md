@@ -1,7 +1,8 @@
 # Kubernetes Python App
 
-A dependency-free Python application skeleton for Kubernetes. It is initialized
-with `uv` and uses the project virtual environment at `.venv`.
+A Python application skeleton for Kubernetes with no runtime dependencies. Its
+development toolchain uses `uv`, Ruff, and Pyright in the project virtual
+environment at `.venv`.
 
 ## Run locally
 
@@ -18,6 +19,10 @@ curl http://localhost:8080/livez
 - `SIGTERM` and `SIGINT` set the shared `ApplicationContext` shutdown event.
 - Long-running work can use `context.wait_for_shutdown(timeout)` or
   `context.shutdown_requested` to exit promptly.
+- After `SIGTERM`, the app logs a warning five seconds before its configured
+  termination grace period expires if worker work has not stopped. Set
+  `TERMINATION_GRACE_PERIOD_SECONDS` to match the Pod's
+  `terminationGracePeriodSeconds` (both default to 30 seconds).
 
 The included deployment uses `/healthz` for readiness and `/livez` for liveness.
 Kubernetes sends `SIGTERM` during termination; the app exits cleanly within the

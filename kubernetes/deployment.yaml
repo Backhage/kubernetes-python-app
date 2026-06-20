@@ -16,6 +16,9 @@ spec:
       containers:
         - name: app
           image: kubernetes-python-app:latest
+          env:
+            - name: TERMINATION_GRACE_PERIOD_SECONDS
+              value: "30"
           ports:
             - containerPort: 8080
           readinessProbe:
