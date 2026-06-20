@@ -86,9 +86,12 @@ def main() -> None:
     def handle_shutdown(signum: int, _: object) -> None:
         if not context.shutdown_requested:
             LOGGER.info("received signal %s; starting graceful shutdown", signum)
+            # Set this before starting the watchdog: signal handlers can be
+            # re-entered, and a second SIGTERM must observe that shutdown is
+            # already underway rather than trying to start the thread twice.
+            context.request_shutdown()
             if signum == signal.SIGTERM:
                 watchdog.start()
-            context.request_shutdown()
 
     signal.signal(signal.SIGTERM, handle_shutdown)
     signal.signal(signal.SIGINT, handle_shutdown)
