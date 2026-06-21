@@ -7,6 +7,7 @@ from threading import Event, Thread
 
 from .context import ApplicationContext
 from .http_server import ProbeServer
+from .telemetry import initialize_tracing
 
 LOGGER = logging.getLogger(__name__)
 
@@ -80,6 +81,7 @@ def main() -> None:
         format="%(asctime)s %(levelname)s %(message)s",
     )
     context = ApplicationContext()
+    tracing = initialize_tracing()
     server = ProbeServer(context, os.getenv("HOST", "0.0.0.0"), int(os.getenv("PORT", "8080")))
     watchdog = _ShutdownWatchdog(termination_grace_period_seconds())
 
@@ -105,6 +107,7 @@ def main() -> None:
         context.request_shutdown()
         server.stop()
         watchdog.complete()
+        tracing.shutdown()
         LOGGER.info("shutdown complete")
 
 

@@ -4,10 +4,17 @@ version = "0.1.0"
 description = "A minimal Python service skeleton for Kubernetes"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "opentelemetry-exporter-otlp-proto-grpc>=1.42.1",
+    "opentelemetry-sdk>=1.42.1",
+    "prometheus-client>=0.25.0",
+]
 
 [tool.ruff]
 line-length = 100
+
+[tool.pyright]
+extraPaths = ["src", ".venv/lib/python3.14/site-packages"]
 
 [dependency-groups]
 dev = [

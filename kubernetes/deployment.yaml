@@ -19,6 +19,8 @@ spec:
           env:
             - name: TERMINATION_GRACE_PERIOD_SECONDS
               value: "30"
+            - name: OTEL_SERVICE_NAME
+              value: kubernetes-python-app
           ports:
             - containerPort: 8080
           readinessProbe:
